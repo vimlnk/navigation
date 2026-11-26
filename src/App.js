@@ -1,25 +1,53 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react'
+import {
+  BrowserRouter as Router,
+  Link,
+  Switch,
+  Route,
+  NavLink
+} from 'react-router-dom/cjs/react-router-dom.min'
 
-function App() {
+import Components from './components/Components'
+import About from './components/About'
+import NotFound from './components/NotFound'
+import styles from './App.module.sass'
+
+function App () {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    <Router>
+      <nav>
+        <ul>
+          <li>
+            <NavLink exact to='/' activeClassName={styles.active}>
+              Home
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to='/components' activeClassName={styles.active}>Comp</NavLink>
+          </li>
+          <li>
+            <NavLink to='/about' activeClassName={styles.active} >About</NavLink>
+          </li>
+        </ul>
+      </nav>
+      <Switch>
+        <Route exact path='/'>
+          <Home />
+        </Route>
+        <Route path='/components'>
+          <Components />
+        </Route>
+        <Route path='/about'>
+          <About />
+        </Route>
+        <Route path='*'><NotFound/></Route>
+      </Switch>
+    </Router>
+  )
 }
 
-export default App;
+function Home () {
+  return <div>Home</div>
+}
+
+export default App
